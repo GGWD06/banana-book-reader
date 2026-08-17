@@ -1,0 +1,67 @@
+# ============================================
+# 🎙️ 说书人生产线 - 全局配置 (示例)
+# 复制此文件并重命名为 config.yaml，然后修改其中的配置。
+# ============================================
+
+# --- 云端大模型解析设置 (LLM) ---
+llm:
+  enable: true # 是否启用 LLM 智能解析
+  provider: "openrouter" # 提供商: openrouter, groq, gemini, nvidia (需要对应的 .env 密钥)
+  model: "qwen/qwen-2.5-72b-instruct" # 使用的模型名称
+  temperature: 0.1 # 解析不需要创造力，越低越好
+  chunk_size: 2000 # 每次发给大模型的字数，Qwen等大模型建议 1500-3000
+
+# ============================================
+
+# --- TTS 设置 (GPT-SoVITS) ---
+tts:
+  # --- API 设置 ---
+  api_url: "http://127.0.0.1:9880/tts" # GPT-SoVITS API 地址（必须带上 /tts）
+
+  # --- 音色克隆参考音频设置 (可暂空，待准备好后填写) ---
+  ref_audio_path: "" # 绝对路径或相对路径，例如: "input/reference.wav"
+  prompt_text: "" # 参考音频里说的那句话
+  prompt_lang: "zh" # 参考音频的语言 (zh: 中文, en: 英文, ja: 日文)
+  text_lang: "zh" # 要合成的小说的语言
+
+  # --- 推理控制参数 (进阶) ---
+  top_p: 1.0 # 恢复默认
+  temperature: 1.0 # 恢复默认
+  speed_factor: 1.0 # 恢复默认语速
+
+# --- 音频拼接设置 ---
+audio:
+  output_format: "mp3"
+  output_bitrate: "128k"
+  target_sample_rate: 44100 # 统一采样率
+
+  # 停顿规则 (毫秒)
+  silence:
+    narration_to_narration: 200 # 旁白→旁白
+    narration_to_dialogue: 500 # 旁白→对话
+    dialogue_to_narration: 500 # 对话→旁白
+    dialogue_to_dialogue_diff: 300 # 对话→对话（不同角色）
+    dialogue_to_dialogue_same: 150 # 对话→对话（同一角色）
+    chapter_start: 1000 # 章节开始
+    chapter_end: 1500 # 章节结束
+
+# --- 路径设置 ---
+paths:
+  input_dir: "input"
+  temp_dir: "temp"
+  output_dir: "output"
+  characters_file: "characters.json"
+
+# --- 文本清洗设置 ---
+cleaner:
+  # 需要删除的垃圾文本模式（正则表达式）
+  junk_patterns:
+    - "本章完"
+    - "求月票"
+    - "求推荐票"
+    - "感谢.*?打赏"
+    - "作者有话说"
+    - "PS[：:].*"
+    - "\[.*?\]"
+  # 章节标题识别正则
+  chapter_pattern: "第[零一二三四五六七八九十百千万\d]+[章节回]"

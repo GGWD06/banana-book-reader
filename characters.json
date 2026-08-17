@@ -1,0 +1,12 @@
+{
+  "mapping": {
+    "未知角色": {
+      "voice_id": "zm_yunxia",
+      "gender": "male",
+      "is_major": false
+    }
+  },
+  "frequency": {
+    "未知角色": 36
+  }
+}

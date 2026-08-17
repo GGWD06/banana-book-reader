@@ -1,0 +1,26 @@
+# 忽略本地配置文件（防止个人配置泄露）
+config.yaml
+
+# 忽略环境变量和密钥文件（防止 API Key 泄露）
+.env
+.env.*
+
+# 忽略个人测试数据和生成的媒体文件
+/input/*
+!/input/.gitkeep
+/output/*
+!/output/.gitkeep
+temp/
+*.wav
+*.mp3
+*.txt
+*.list
+# 忽略 Python 虚拟环境和缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 忽略系统自动生成的计划文件
+implementation_plan.md
